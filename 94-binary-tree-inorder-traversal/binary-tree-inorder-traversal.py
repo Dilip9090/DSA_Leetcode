@@ -13,14 +13,12 @@ class Solution(object):
         ans = []
 
         def inorder(node):
-
-            if not node:
-                return
+            if node is None:
+                return 
 
             inorder(node.left)
             ans.append(node.val)
-            inorder(node.right)
+            inorder(node.right)    
 
         inorder(root)
-
         return ans
