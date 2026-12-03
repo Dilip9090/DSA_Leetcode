@@ -11,12 +11,14 @@ class Solution(object):
         :rtype: List[int]
         """
         ans = []
-
         def preorder(node):
             if node is None:
                 return 
+
             ans.append(node.val)
             preorder(node.left)
-            preorder(node.right)
+            preorder(node.right)    
+
+
         preorder(root)
-        return ans        
+        return ans
