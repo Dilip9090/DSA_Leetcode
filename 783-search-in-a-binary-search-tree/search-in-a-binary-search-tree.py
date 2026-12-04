@@ -11,10 +11,14 @@ class Solution(object):
         :type val: int
         :rtype: Optional[TreeNode]
         """
-        if not root or root.val == val:
+        ans = []
+        if root is None:
+            return None
+
+        if val == root.val:
             return root
-
-        if val < root.val:
+        elif val < root.val:
             return self.searchBST(root.left, val)
-
-        return self.searchBST(root.right, val)
+        else:
+            return self.searchBST(root.right, val)
+        return ans                
