@@ -5,17 +5,15 @@ class Solution(object):
         :rtype: List[int]
         """
         n = len(nums)
-
         ans = [1]*n
 
-        prefix = 1
-        sufx = 1
+        pre = 1
+        suf = 1
 
         for i in range(n):
-            ans[i] = prefix
-            prefix *= nums[i]
-
-        for j in range(n-1, -1, -1):
-            ans[j] *= sufx
-            sufx *= nums[j]
-        return ans    
+            ans[i] = pre
+            pre *= nums[i]
+        for i in range(n-1, -1, -1):
+            ans[i] *= suf
+            suf *= nums[i]
+        return ans        
